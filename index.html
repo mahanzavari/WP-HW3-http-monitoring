@@ -23,7 +23,7 @@
       <div class="intro">
         <span class="eyebrow">مهندسی اینترنت / پاییز ۱۴۰۵</span>
         <h1>وضعیت سرویس‌ها،<br>در یک نگاه.</h1>
-        <p>آدرس‌های وب خود را مدیریت کنید، نتیجهٔ بررسی‌های روزانه را ببینید و هشدارهای ثبت‌شده را دنبال کنید.</p>
+        <p>آدرس‌های وب خود را مدیریت کنید، نتیجه بررسی‌های روزانه را ببینید و هشدارهای ثبت‌شده را دنبال کنید.</p>
         <div class="intro-features"><span><i class="dot up"></i> در دسترس</span><span><i class="dot down"></i> خارج از دسترس</span><span><i class="dot pending"></i> در انتظار بررسی</span></div>
       </div>
       <div class="panel auth-panel">
@@ -32,14 +32,14 @@
           <button id="register-tab" class="tab" type="button" aria-pressed="false" aria-controls="register-form">ثبت‌نام</button>
         </div>
         <form id="login-form" class="stack" novalidate>
-          <h2>ورود به حساب</h2><p class="muted">برای مشاهدهٔ داشبورد وارد شوید.</p>
+          <h2>ورود به حساب</h2><p class="muted">برای مشاهده داشبورد وارد شوید.</p>
           <label>نام کاربری<input name="username" dir="ltr" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" placeholder="demo_user"></label>
           <label>گذرواژه<input name="password" dir="ltr" type="password" autocomplete="current-password" required minlength="8" maxlength="64"></label>
           <button class="button primary" type="submit">ورود به داشبورد</button>
           <div id="login-message" class="message" role="status" hidden></div>
         </form>
         <form id="register-form" class="stack" novalidate hidden>
-          <h2>ایجاد حساب کاربری</h2><p class="muted">نام کاربری ۳ تا ۳۲ نویسهٔ انگلیسی، عدد یا زیرخط؛ گذرواژه ۸ تا ۶۴ نویسه.</p>
+          <h2>ایجاد حساب کاربری</h2><p class="muted">نام کاربری ۳ تا ۳۲ نویسه انگلیسی، عدد یا زیرخط؛ گذرواژه ۸ تا ۶۴ نویسه.</p>
           <label>نام کاربری<input name="username" dir="ltr" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+"></label>
           <label>گذرواژه<input name="password" dir="ltr" type="password" autocomplete="new-password" required minlength="8" maxlength="64"></label>
           <button class="button primary" type="submit">ثبت‌نام</button>
@@ -48,19 +48,19 @@
       </div>
     </section>
     <section id="dashboard" hidden>
-      <div class="page-heading"><div><span class="eyebrow">نمای کلی / HTTP</span><h1>داشبورد پایش</h1><p class="muted">مدیریت آدرس‌ها و مشاهدهٔ گزارش‌های سرور</p></div><div class="server-indicator"><span>سرور API</span><bdi id="server-label"></bdi></div></div>
-      <div class="summary-grid" aria-label="خلاصهٔ فهرست آدرس‌ها">
+      <div class="page-heading"><div><span class="eyebrow">نمای کلی / HTTP</span><h1>داشبورد پایش</h1><p class="muted">مدیریت آدرس‌ها و مشاهده گزارش‌های سرور</p></div><div class="server-indicator"><span>سرور API</span><bdi id="server-label"></bdi></div></div>
+      <div class="summary-grid" aria-label="خلاصه فهرست آدرس‌ها">
         <div class="panel metric"><span>کل آدرس‌ها</span><strong id="count-total">—</strong><small>از حداکثر ۲۰ آدرس</small></div>
         <div class="panel metric"><span><i class="dot up"></i> در دسترس</span><strong id="count-up">—</strong><small>up</small></div>
         <div class="panel metric"><span><i class="dot down"></i> خارج از دسترس</span><strong id="count-down">—</strong><small>down</small></div>
         <div class="panel metric"><span><i class="dot pending"></i> در انتظار</span><strong id="count-pending">—</strong><small>pending</small></div>
       </div>
       <section class="panel section-panel" aria-labelledby="add-heading">
-        <div class="section-heading"><div><h2 id="add-heading">ثبت آدرس جدید</h2><p class="muted">تنظیم بازهٔ پایش و آستانهٔ خطا</p></div></div>
+        <div class="section-heading"><div><h2 id="add-heading">ثبت آدرس جدید</h2><p class="muted">تنظیم بازه پایش و آستانه خطا</p></div></div>
         <form id="add-form" class="add-grid" novalidate>
           <label>آدرس اینترنتی<input name="url" type="url" dir="ltr" required maxlength="2048" placeholder="https://example.com"></label>
-          <label>بازهٔ پایش (ثانیه)<input name="interval_seconds" type="number" dir="ltr" min="30" max="300" step="1" value="30" required></label>
-          <label>آستانهٔ خطا<input name="failure_threshold" type="number" dir="ltr" min="0" max="100" step="1" value="3" required></label>
+          <label>بازه پایش (ثانیه)<input name="interval_seconds" type="number" dir="ltr" min="30" max="300" step="1" value="30" required></label>
+          <label>آستانه خطا<input name="failure_threshold" type="number" dir="ltr" min="0" max="100" step="1" value="3" required></label>
           <button class="button primary" type="submit">+ ثبت آدرس</button>
         </form>
         <div id="add-message" class="message" role="status" hidden></div>
@@ -97,7 +97,7 @@
     </section>
   </main>
   <footer class="shell footer">تمرین داشبورد پایش HTTP · مهندسی اینترنت</footer>
-  <dialog id="config-dialog"><form id="config-form" class="stack" novalidate><h2>تنظیمات سرور</h2><p class="muted">با تغییر آدرس سرور، نشست فعلی پایان می‌یابد.</p><label>آدرس پایهٔ API<input name="base" type="url" dir="ltr" required></label><p class="muted" dir="ltr">Mock: http://localhost:4010</p><div id="config-message" class="message" role="status" hidden></div><div class="dialog-actions"><button class="button primary" type="submit">ذخیره</button><button id="config-cancel" class="button secondary" type="button">انصراف</button></div></form></dialog>
-  <dialog id="edit-dialog"><form id="edit-form" class="stack" novalidate><h2>ویرایش تنظیمات پایش</h2><label>آدرس (غیرقابل تغییر)<input name="url" dir="ltr" readonly></label><label>بازهٔ پایش (ثانیه)<input name="interval_seconds" type="number" dir="ltr" min="30" max="300" step="1" required></label><label>آستانهٔ خطا<input name="failure_threshold" type="number" dir="ltr" min="0" max="100" step="1" required></label><div id="edit-message" class="message" role="status" hidden></div><div class="dialog-actions"><button class="button primary" type="submit">ذخیرهٔ تغییرات</button><button id="edit-cancel" class="button secondary" type="button">انصراف</button></div></form></dialog>
+  <dialog id="config-dialog"><form id="config-form" class="stack" novalidate><h2>تنظیمات سرور</h2><p class="muted">با تغییر آدرس سرور، نشست فعلی پایان می‌یابد.</p><label>آدرس پایه API<input name="base" type="url" dir="ltr" required></label><p class="muted" dir="ltr">Mock: http://localhost:4010</p><div id="config-message" class="message" role="status" hidden></div><div class="dialog-actions"><button class="button primary" type="submit">ذخیره</button><button id="config-cancel" class="button secondary" type="button">انصراف</button></div></form></dialog>
+  <dialog id="edit-dialog"><form id="edit-form" class="stack" novalidate><h2>ویرایش تنظیمات پایش</h2><label>آدرس (غیرقابل تغییر)<input name="url" dir="ltr" readonly></label><label>بازه پایش (ثانیه)<input name="interval_seconds" type="number" dir="ltr" min="30" max="300" step="1" required></label><label>آستانه خطا<input name="failure_threshold" type="number" dir="ltr" min="0" max="100" step="1" required></label><div id="edit-message" class="message" role="status" hidden></div><div class="dialog-actions"><button class="button primary" type="submit">ذخیره تغییرات</button><button id="edit-cancel" class="button secondary" type="button">انصراف</button></div></form></dialog>
 </body>
 </html>

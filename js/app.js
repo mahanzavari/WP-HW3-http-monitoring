@@ -191,7 +191,7 @@ $('edit-form').addEventListener('submit', async event => {
   const started = getGeneration();
   try {
     const body = settings(form); // URL is deliberately excluded from PATCH.
-    buttonBusy(button, true); $('edit-cancel').disabled = true; message('edit-message', 'در حال ذخیرهٔ تنظیمات…', 'loading');
+    buttonBusy(button, true); $('edit-cancel').disabled = true; message('edit-message', 'در حال ذخیره تنظیمات…', 'loading');
     const item = await api.update(editingId, body);
     $('edit-dialog').close(); showMutation('پاسخ ویرایش موفق (HTTP 200)', item); loadURLs();
   } catch (err) { if (started === getGeneration()) error('edit-message', err); }
@@ -223,7 +223,7 @@ $('stats-form').addEventListener('submit', async event => {
       $('stats-chart').setAttribute('aria-label', `${data.successful_checks} موفق و ${data.failed_checks} ناموفق`);
     }
     $('stats-result').hidden = false;
-    message('stats-message', data.date !== date || String(data.url_id) !== id ? 'پاسخ نمونهٔ سرور با تاریخ یا شناسهٔ درخواستی متفاوت است؛ آمار پاسخ واقعی نمایش داده شده است.' : '');
+    message('stats-message', data.date !== date || String(data.url_id) !== id ? 'پاسخ نمونه سرور با تاریخ یا شناسه درخواستی متفاوت است؛ آمار پاسخ واقعی نمایش داده شده است.' : '');
   } catch (err) { if (run === statsRun) error('stats-message', err); }
   finally { if (run === statsRun) buttonBusy($('stats-load'), false); }
 });
@@ -243,7 +243,7 @@ async function loadAlerts() {
       const timestamp = node('p'); timestamp.append(node('bdi', utc(alert.created_at)));
       article.append(node('strong', `هشدار #${alert.id}`), timestamp, node('p', `تعداد خطاها: ${alert.failure_count} | آستانه در زمان هشدار: ${alert.failure_threshold}`)); result.append(article);
     }
-    message('alerts-message', alerts.some(alert => String(alert.url_id) !== id) ? 'شناسهٔ پاسخ نمونه با شناسهٔ درخواستی متفاوت است.' : '');
+    message('alerts-message', alerts.some(alert => String(alert.url_id) !== id) ? 'شناسه پاسخ نمونه با شناسه درخواستی متفاوت است.' : '');
   } catch (err) { if (run === alertsRun) error('alerts-message', err); }
   finally { if (run === alertsRun) buttonBusy($('alerts-load'), false); }
 }
@@ -257,6 +257,6 @@ $('config-form').addEventListener('submit', event => {
     setBase(event.currentTarget.elements.base.value); $('config-dialog').close();
     if (old !== getBase()) showLogin('آدرس سرور ذخیره شد. برای اتصال به سرور جدید وارد شوید.', 'success');
     else message('global-message', 'آدرس سرور بدون تغییر است.', 'success');
-  } catch { message('config-message', 'آدرس پایهٔ معتبر HTTP یا HTTPS بدون نام کاربری، query یا fragment وارد کنید.', 'error'); }
+  } catch { message('config-message', 'آدرس پایه معتبر HTTP یا HTTPS بدون نام کاربری، query یا fragment وارد کنید.', 'error'); }
 });
 if (hasToken()) showDashboard(); else showAuth();

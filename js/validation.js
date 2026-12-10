@@ -18,8 +18,8 @@ function integer(field, min, max, label) {
 
 export function settings(form) {
   return {
-    interval_seconds: integer(form.elements.interval_seconds, 30, 300, 'بازهٔ پایش'),
-    failure_threshold: integer(form.elements.failure_threshold, 0, 100, 'آستانهٔ خطا')
+    interval_seconds: integer(form.elements.interval_seconds, 30, 300, 'بازه پایش'),
+    failure_threshold: integer(form.elements.failure_threshold, 0, 100, 'آستانه خطا')
   };
 }
 
